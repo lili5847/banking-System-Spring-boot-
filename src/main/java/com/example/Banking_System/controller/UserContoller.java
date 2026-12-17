@@ -1,8 +1,7 @@
 package com.example.Banking_System.controller;
 
-import com.example.Banking_System.dto.CustomerRespone;
 import com.example.Banking_System.dto.UserRequest;
-import com.example.Banking_System.dto.UserRespone;
+import com.example.Banking_System.dto.UserResponse;
 import com.example.Banking_System.service.UserService;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,22 +17,22 @@ public class UserContoller {
     }
 
     @PostMapping
-    public UserRespone createUser(@RequestBody UserRequest userRequest) {
+    public UserResponse createUser(@RequestBody UserRequest userRequest) {
         return userService.createUser(userRequest);
     }
 
     @GetMapping
-    public List<UserRespone> getAll() {
+    public List<UserResponse> getAll() {
         return userService.getAllUser();
     }
 
     @GetMapping("/{id}")
-    public CustomerRespone findById(@PathVariable Long id) {
+    public UserResponse findById(@PathVariable Long id) {
         return userService.getUserById(id);
     }
 
     @PutMapping("/{id}")
-    public UserRespone updateAccount(@PathVariable Long id, @RequestBody UserRequest userRequest) {
+    public UserResponse updateAccount(@PathVariable Long id, @RequestBody UserRequest userRequest) {
         return userService.updateUser(id, userRequest);
     }
 
