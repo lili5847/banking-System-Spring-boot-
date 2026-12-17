@@ -1,46 +1,22 @@
 package com.example.Banking_System.service;
 
-import com.example.Banking_System.entity.Account;
-import com.example.Banking_System.repository.AccountRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
+import com.example.Banking_System.dto.AccountRequest;
+import com.example.Banking_System.dto.AccountResponse;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
-@RequiredArgsConstructor
-public class AccountService {
+//@RequiredArgsConstructor
+public interface AccountService {
+    AccountResponse saveAccount(AccountRequest request);
 
-    private final AccountRepository accountRepository;
+    List<AccountResponse> getAll();
 
-    public Account saveAccount(Account account) {
-        return accountRepository.save(account);
-    }
+    AccountResponse getAccountById(Integer id);
 
-    public List<Account> getAll(){
-        return accountRepository.findAll();
-    }
+    AccountResponse updatedAccount(Integer id, AccountRequest request);
 
-    public Optional<Account> getAccountById(Integer id) {
-        return accountRepository.findById(id);
-    }
+    void deletedAccount(Integer id);
 
-    public Account updateAccount(Integer id, Account account) {
-        Account exitAccount  = accountRepository.findByid(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        exitAccount.setAccountName(account.getAccountName());
-        exitAccount.setBalance(account.getBalance());
-
-        return accountRepository.save(exitAccount);
-    }
-
-    public void deleteAccount(Integer id) {
-        Account exitAccount = accountRepository.findByid(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-
-        accountRepository.delete(exitAccount);
-    }
 }
